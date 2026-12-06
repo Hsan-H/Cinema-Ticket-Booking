@@ -2,12 +2,14 @@
 #define CINEMA_H
 
 #include <iostream>
+#include <string>
 
 using namespace std;
 
 typedef struct elemenFilm *adrFilm;
 typedef struct elemenBangku *adrBangku;
 
+// ===== Info parent dan child =====
 struct film
 {
     string judul;
@@ -16,18 +18,11 @@ struct film
 
 struct bangku
 {
-    string posisiBangku;
+    string posisiBangku; // contoh: A1, B5
     string namaPenonton;
 };
 
-struct elemenFilm
-{
-    film info;
-    adrFilm next;
-    adrFilm prev;
-    adrBangku bangkuPertama;
-};
-
+// ===== Elemen child (doubly linked list) =====
 struct elemenBangku
 {
     bangku info;
@@ -35,24 +30,44 @@ struct elemenBangku
     adrBangku prev;
 };
 
-struct ListFilm
+// ===== Elemen parent (doubly linked list) =====
+struct elemenFilm
 {
-    adrBangku first;
-    adrBangku last;
+    film info;
+    adrFilm next;
+    adrFilm prev;
+    adrBangku bangkuPertama;  // penghubung ke list child milik film ini
+    adrBangku bangkuTerakhir; // memudahkan penambahan di akhir list child
 };
 
+// ===== List utama (parent) =====
+struct ListFilm
+{
+    adrFilm first;
+    adrFilm last;
+};
+
+// ===== Operasi dasar =====
 void createListFilm(ListFilm &L);
 bool isEmptyFilm(ListFilm L);
-bool isEmptyMataKuliah(adrFilm p);
-adrFilm createElemenFilm(string judul,int durasi);
-adrBangku createElemenBangku(string posisiBangku, string namaPenonton);
-void addFilm(ListFilm &L, adrFilm p);
-void addBangku(adrFilm &p, adrBangku q);
-void deleteFilm(ListFilm &L, adrFilm p);
-void deleteBangku(adrFilm &p, adrBangku q);
+bool isEmptyBangku(adrFilm p);
+
+// ===== Parent: createParent, insertParent, deleteParent, findParent, printParent =====
+adrFilm createElemenFilm(string judul, int durasi);
+bool addFilm(ListFilm &L, adrFilm p);   // false jika judul sudah ada
+void deleteFilm(ListFilm &L, adrFilm p); // ikut menghapus seluruh bangku milik film
 adrFilm searchFilm(ListFilm L, string judul);
-void displayList(ListFilm L);
+void printFilm(ListFilm L);
 
+// ===== Child: createChild, insertChild, deleteChild, findChild, printChild =====
+adrBangku createElemenBangku(string posisiBangku, string namaPenonton);
+bool addBangku(adrFilm p, adrBangku q); // false jika posisi sudah terisi pada film p
+void deleteBangku(adrFilm p, adrBangku q);
+adrBangku searchBangku(adrFilm p, string posisiBangku);
+void printBangku(adrFilm p);
 
+// ===== Menampilkan seluruh struktur dan fitur tambahan =====
+void printAll(ListFilm L);
+int countBangku(adrFilm p);
 
 #endif

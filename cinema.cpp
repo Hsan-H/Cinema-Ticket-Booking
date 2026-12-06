@@ -1,1 +1,285 @@
 #include "cinema.h"
+
+// ---------- operasi dasar ----------
+void createListFilm(ListFilm &L)
+{
+    L.first = NULL;
+    L.last = NULL;
+}
+
+bool isEmptyFilm(ListFilm L)
+{
+    return L.first == NULL;
+}
+
+bool isEmptyBangku(adrFilm p)
+{
+    return p->bangkuPertama == NULL;
+}
+
+// ---------- parent ----------
+adrFilm createElemenFilm(string judul, int durasi)
+{
+    adrFilm p = new elemenFilm;
+    p->info.judul = judul;
+    p->info.durasi = durasi;
+    p->next = NULL;
+    p->prev = NULL;
+    p->bangkuPertama = NULL;
+    p->bangkuTerakhir = NULL;
+    return p;
+}
+
+adrFilm searchFilm(ListFilm L, string judul)
+{
+    adrFilm p = L.first;
+    while (p != NULL)
+    {
+        if (p->info.judul == judul)
+        {
+            return p;
+        }
+        p = p->next;
+    }
+    return NULL;
+}
+
+bool addFilm(ListFilm &L, adrFilm p)
+{
+    if (p == NULL)
+    {
+        return false;
+    }
+    if (searchFilm(L, p->info.judul) != NULL)
+    {
+        cout << "Film dengan judul \"" << p->info.judul << "\" sudah ada." << endl;
+        return false;
+    }
+    if (isEmptyFilm(L))
+    {
+        L.first = p;
+        L.last = p;
+    }
+    else
+    {
+        p->prev = L.last;
+        L.last->next = p;
+        L.last = p;
+    }
+    return true;
+}
+
+void deleteFilm(ListFilm &L, adrFilm p)
+{
+    if (isEmptyFilm(L))
+    {
+        cout << "List film kosong." << endl;
+        return;
+    }
+    if (p == NULL)
+    {
+        cout << "Film tidak ditemukan." << endl;
+        return;
+    }
+
+    // hapus seluruh child milik film ini terlebih dahulu
+    while (p->bangkuPertama != NULL)
+    {
+        deleteBangku(p, p->bangkuPertama);
+    }
+
+    // lepas film dari list utama
+    if (p == L.first && p == L.last)
+    {
+        L.first = NULL;
+        L.last = NULL;
+    }
+    else if (p == L.first)
+    {
+        L.first = p->next;
+        L.first->prev = NULL;
+    }
+    else if (p == L.last)
+    {
+        L.last = p->prev;
+        L.last->next = NULL;
+    }
+    else
+    {
+        p->prev->next = p->next;
+        p->next->prev = p->prev;
+    }
+    p->next = NULL;
+    p->prev = NULL;
+    delete p;
+}
+
+void printFilm(ListFilm L)
+{
+    if (isEmptyFilm(L))
+    {
+        cout << "Belum ada film." << endl;
+        return;
+    }
+    int no = 1;
+    adrFilm p = L.first;
+    while (p != NULL)
+    {
+        cout << no << ". " << p->info.judul << " (" << p->info.durasi << " menit)" << endl;
+        no++;
+        p = p->next;
+    }
+}
+
+// ---------- child ----------
+adrBangku createElemenBangku(string posisiBangku, string namaPenonton)
+{
+    adrBangku q = new elemenBangku;
+    q->info.posisiBangku = posisiBangku;
+    q->info.namaPenonton = namaPenonton;
+    q->next = NULL;
+    q->prev = NULL;
+    return q;
+}
+
+adrBangku searchBangku(adrFilm p, string posisiBangku)
+{
+    if (p == NULL)
+    {
+        return NULL;
+    }
+    adrBangku q = p->bangkuPertama;
+    while (q != NULL)
+    {
+        if (q->info.posisiBangku == posisiBangku)
+        {
+            return q;
+        }
+        q = q->next;
+    }
+    return NULL;
+}
+
+bool addBangku(adrFilm p, adrBangku q)
+{
+    if (p == NULL || q == NULL)
+    {
+        return false;
+    }
+    if (searchBangku(p, q->info.posisiBangku) != NULL)
+    {
+        cout << "Bangku " << q->info.posisiBangku << " sudah terisi pada film ini." << endl;
+        return false;
+    }
+    if (isEmptyBangku(p))
+    {
+        p->bangkuPertama = q;
+        p->bangkuTerakhir = q;
+    }
+    else
+    {
+        q->prev = p->bangkuTerakhir;
+        p->bangkuTerakhir->next = q;
+        p->bangkuTerakhir = q;
+    }
+    return true;
+}
+
+void deleteBangku(adrFilm p, adrBangku q)
+{
+    if (p == NULL)
+    {
+        cout << "Film tidak ditemukan." << endl;
+        return;
+    }
+    if (isEmptyBangku(p))
+    {
+        cout << "Film ini belum memiliki bangku." << endl;
+        return;
+    }
+    if (q == NULL)
+    {
+        cout << "Bangku tidak ditemukan." << endl;
+        return;
+    }
+
+    if (q == p->bangkuPertama && q == p->bangkuTerakhir)
+    {
+        p->bangkuPertama = NULL;
+        p->bangkuTerakhir = NULL;
+    }
+    else if (q == p->bangkuPertama)
+    {
+        p->bangkuPertama = q->next;
+        p->bangkuPertama->prev = NULL;
+    }
+    else if (q == p->bangkuTerakhir)
+    {
+        p->bangkuTerakhir = q->prev;
+        p->bangkuTerakhir->next = NULL;
+    }
+    else
+    {
+        q->prev->next = q->next;
+        q->next->prev = q->prev;
+    }
+    q->next = NULL;
+    q->prev = NULL;
+    delete q;
+}
+
+void printBangku(adrFilm p)
+{
+    if (p == NULL)
+    {
+        cout << "Film tidak ditemukan." << endl;
+        return;
+    }
+    if (isEmptyBangku(p))
+    {
+        cout << "   (belum ada bangku terpesan)" << endl;
+        return;
+    }
+    adrBangku q = p->bangkuPertama;
+    while (q != NULL)
+    {
+        cout << "   - Bangku " << q->info.posisiBangku << " : " << q->info.namaPenonton << endl;
+        q = q->next;
+    }
+}
+
+// ---------- seluruh struktur dan fitur tambahan ----------
+void printAll(ListFilm L)
+{
+    if (isEmptyFilm(L))
+    {
+        cout << "Belum ada data film." << endl;
+        return;
+    }
+    int no = 1;
+    adrFilm p = L.first;
+    while (p != NULL)
+    {
+        cout << no << ". " << p->info.judul << " (" << p->info.durasi << " menit)"
+             << " - " << countBangku(p) << " bangku terpesan" << endl;
+        printBangku(p);
+        no++;
+        p = p->next;
+    }
+}
+
+int countBangku(adrFilm p)
+{
+    int n = 0;
+    if (p == NULL)
+    {
+        return 0;
+    }
+    adrBangku q = p->bangkuPertama;
+    while (q != NULL)
+    {
+        n++;
+        q = q->next;
+    }
+    return n;
+}
