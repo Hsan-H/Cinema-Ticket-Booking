@@ -1,6 +1,5 @@
 #include "cinema.h"
 
-// ---------- operasi dasar ----------
 void createListFilm(ListFilm &L)
 {
     L.first = NULL;
@@ -17,7 +16,6 @@ bool isEmptyBangku(adrFilm p)
     return p->bangkuPertama == NULL;
 }
 
-// ---------- parent ----------
 adrFilm createElemenFilm(string judul, int durasi)
 {
     adrFilm p = new elemenFilm;
@@ -82,13 +80,11 @@ void deleteFilm(ListFilm &L, adrFilm p)
         return;
     }
 
-    // hapus seluruh child milik film ini terlebih dahulu
     while (p->bangkuPertama != NULL)
     {
         deleteBangku(p, p->bangkuPertama);
     }
 
-    // lepas film dari list utama
     if (p == L.first && p == L.last)
     {
         L.first = NULL;
@@ -131,7 +127,6 @@ void printFilm(ListFilm L)
     }
 }
 
-// ---------- child ----------
 adrBangku createElemenBangku(string posisiBangku, string namaPenonton)
 {
     adrBangku q = new elemenBangku;
@@ -248,7 +243,6 @@ void printBangku(adrFilm p)
     }
 }
 
-// ---------- seluruh struktur dan fitur tambahan ----------
 void printAll(ListFilm L)
 {
     if (isEmptyFilm(L))
@@ -283,3 +277,58 @@ int countBangku(adrFilm p)
     }
     return n;
 }
+
+void tambahFilmContoh(ListFilm &L, string judul, int durasi)
+{
+    adrFilm p = createElemenFilm(judul, durasi);
+    if (!addFilm(L, p))
+    {
+        delete p;
+    }
+}
+
+void tambahBangkuContoh(ListFilm &L, string judul, string posisi, string nama)
+{
+    adrFilm p = searchFilm(L, judul);
+    if (p != NULL)
+    {
+        adrBangku q = createElemenBangku(posisi, nama);
+        if (!addBangku(p, q))
+        {
+            delete q;
+        }
+    }
+}
+
+void muatDataContoh(ListFilm &L)
+{
+    tambahFilmContoh(L, "Petualangan Senja", 120);
+    tambahFilmContoh(L, "Misteri Rumah Tua", 105);
+    tambahFilmContoh(L, "Komedi Kampus", 95);
+    tambahBangkuContoh(L, "Petualangan Senja", "A1", "Budi");
+    tambahBangkuContoh(L, "Petualangan Senja", "A2", "Sari");
+    tambahBangkuContoh(L, "Petualangan Senja", "A3", "Tono");
+    tambahBangkuContoh(L, "Misteri Rumah Tua", "B5", "Andi");
+    tambahBangkuContoh(L, "Misteri Rumah Tua", "B6", "Dewi");
+    cout << "Data contoh dimuat (3 film, 5 bangku)." << endl;
+}
+
+void tampilMenu()
+{
+    cout << endl;
+    cout << "===== CINEMA TICKET BOOKING =====" << endl;
+    cout << "1.  Tambah film" << endl;
+    cout << "2.  Cari film" << endl;
+    cout << "3.  Tampilkan semua film" << endl;
+    cout << "4.  Hapus film" << endl;
+    cout << "5.  Tambah bangku pada film" << endl;
+    cout << "6.  Cari bangku pada film" << endl;
+    cout << "7.  Tampilkan bangku suatu film" << endl;
+    cout << "8.  Hapus bangku dari film" << endl;
+    cout << "9.  Tampilkan seluruh data (film dan bangku)" << endl;
+    cout << "10. Hitung bangku terpesan pada film" << endl;
+    cout << "11. Muat data contoh" << endl;
+    cout << "0.  Keluar" << endl;
+    cout << "Pilih menu: ";
+}
+
