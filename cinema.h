@@ -41,6 +41,7 @@ struct ListFilm {
 };
 
 void createListFilm(ListFilm &L);
+void printDurasi(int menit);
 bool isEmptyFilm(ListFilm L);
 bool isEmptyBangku(adrFilm p);
 adrFilm createElemenFilm(string judul, int durasi);

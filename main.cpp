@@ -40,106 +40,32 @@ int main() {
                 delete p;
             }
         } else if (pilih == 2) {
+            printAll(L);
+        } else if (pilih == 3) {
             cout << "Judul film yang dicari: ";
             getline(cin, judul);
             p = searchFilm(L, judul);
             if (p == NULL) {
                 cout << "Film tidak ditemukan." << endl;
             } else {
-                cout << "Ditemukan: " << p->info.judul << " (" << p->info.durasi << " menit), "
-                     << countBangku(p) << " bangku terpesan." << endl;
-            }
-        } else if (pilih == 3) {
-            printAll(L);
-        } else if (pilih == 4) {
-            if (isEmptyFilm(L)) {
-                cout << "List film kosong." << endl;
-            } else {
-                cout << "Judul film yang dihapus: ";
-                getline(cin, judul);
-                p = searchFilm(L, judul);
-                if (p == NULL) {
-                    cout << "Film tidak ditemukan." << endl;
-                } else {
-                    deleteFilm(L, p);
-                    cout << "Film beserta bangkunya berhasil dihapus." << endl;
-                }
-            }
-        } else if (pilih == 5) {
-            if (isEmptyFilm(L)) {
-                cout << "Belum ada film. Tambahkan film terlebih dahulu." << endl;
-            } else {
-                cout << "Judul film     : ";
-                getline(cin, judul);
-                p = searchFilm(L, judul);
-                if (p == NULL) {
-                    cout << "Film tidak ditemukan." << endl;
-                } else {
-                    cout << "Posisi bangku  : ";
-                    getline(cin, posisi);
-                    cout << "Nama penonton  : ";
-                    getline(cin, nama);
-                    q = createElemenBangku(posisi, nama);
-                    if (addBangku(p, q)) {
-                        cout << "Bangku berhasil ditambahkan." << endl;
+                cout << p->info.judul << " (";
+                printDurasi(p->info.durasi);
+                cout << "), " << countBangku(p) << " bangku terpesan" << endl;
+                printBangku(p);
+                printBangkuKosong(p);
+                cout << "Cari bangku (contoh A1, Enter untuk lewati): ";
+                getline(cin, posisi);
+                if (posisi != "") {
+                    q = searchBangku(p, posisi);
+                    if (q == NULL) {
+                        cout << "Bangku " << posisi << " belum dipesan atau tidak ada." << endl;
                     } else {
-                        delete q;
+                        cout << "Bangku " << q->info.posisiBangku << " dipesan oleh "
+                             << q->info.namaPenonton << "." << endl;
                     }
                 }
             }
-        } else if (pilih == 6) {
-            cout << "Judul film     : ";
-            getline(cin, judul);
-            p = searchFilm(L, judul);
-            if (p == NULL) {
-                cout << "Film tidak ditemukan." << endl;
-            } else if (isEmptyBangku(p)) {
-                cout << "Film ini belum memiliki bangku." << endl;
-            } else {
-                cout << "Posisi bangku  : ";
-                getline(cin, posisi);
-                q = searchBangku(p, posisi);
-                if (q == NULL) {
-                    cout << "Bangku tidak ditemukan." << endl;
-                } else {
-                    cout << "Bangku " << q->info.posisiBangku << " dipesan oleh "
-                         << q->info.namaPenonton << "." << endl;
-                }
-            }
-        } else if (pilih == 7) {
-            cout << "Judul film     : ";
-            getline(cin, judul);
-            p = searchFilm(L, judul);
-            if (p == NULL) {
-                cout << "Film tidak ditemukan." << endl;
-            } else {
-                cout << p->info.judul << ":" << endl;
-                if (!isEmptyBangku(p)) {
-                    cout << countBangku(p) << " bangku terpesan" << endl;
-                }
-                printBangku(p);
-                printBangkuKosong(p);
-            }
-        } else if (pilih == 8) {
-            cout << "Judul film     : ";
-            getline(cin, judul);
-            p = searchFilm(L, judul);
-            if (p == NULL) {
-                cout << "Film tidak ditemukan." << endl;
-            } else if (isEmptyBangku(p)) {
-                cout << "Film ini belum memiliki bangku." << endl;
-            } else {
-                cout << "Posisi bangku yang dihapus: ";
-                getline(cin, posisi);
-                q = searchBangku(p, posisi);
-                if (q == NULL) {
-                    cout << "Bangku tidak ditemukan." << endl;
-                } else {
-                    deleteBangku(p, q);
-                    cout << "Bangku berhasil dihapus." << endl;
-                }
-            }
-        } else if (pilih == 9) {
+        } else if (pilih == 4) {
             cout << "Judul film yang diubah: ";
             getline(cin, judul);
             p = searchFilm(L, judul);
@@ -161,7 +87,43 @@ int main() {
                     cout << "Data film berhasil diubah." << endl;
                 }
             }
-        } else if (pilih == 10) {
+        } else if (pilih == 5) {
+            if (isEmptyFilm(L)) {
+                cout << "List film kosong." << endl;
+            } else {
+                cout << "Judul film yang dihapus: ";
+                getline(cin, judul);
+                p = searchFilm(L, judul);
+                if (p == NULL) {
+                    cout << "Film tidak ditemukan." << endl;
+                } else {
+                    deleteFilm(L, p);
+                    cout << "Film beserta bangkunya berhasil dihapus." << endl;
+                }
+            }
+        } else if (pilih == 6) {
+            if (isEmptyFilm(L)) {
+                cout << "Belum ada film. Tambahkan film terlebih dahulu." << endl;
+            } else {
+                cout << "Judul film     : ";
+                getline(cin, judul);
+                p = searchFilm(L, judul);
+                if (p == NULL) {
+                    cout << "Film tidak ditemukan." << endl;
+                } else {
+                    cout << "Posisi bangku  : ";
+                    getline(cin, posisi);
+                    cout << "Nama penonton  : ";
+                    getline(cin, nama);
+                    q = createElemenBangku(posisi, nama);
+                    if (addBangku(p, q)) {
+                        cout << "Bangku berhasil ditambahkan." << endl;
+                    } else {
+                        delete q;
+                    }
+                }
+            }
+        } else if (pilih == 7) {
             cout << "Judul film     : ";
             getline(cin, judul);
             p = searchFilm(L, judul);
@@ -185,7 +147,26 @@ int main() {
                     }
                 }
             }
-        } else if (pilih == 11) {
+        } else if (pilih == 8) {
+            cout << "Judul film     : ";
+            getline(cin, judul);
+            p = searchFilm(L, judul);
+            if (p == NULL) {
+                cout << "Film tidak ditemukan." << endl;
+            } else if (isEmptyBangku(p)) {
+                cout << "Film ini belum memiliki bangku." << endl;
+            } else {
+                cout << "Posisi bangku yang dihapus: ";
+                getline(cin, posisi);
+                q = searchBangku(p, posisi);
+                if (q == NULL) {
+                    cout << "Bangku tidak ditemukan." << endl;
+                } else {
+                    deleteBangku(p, q);
+                    cout << "Bangku berhasil dihapus." << endl;
+                }
+            }
+        } else if (pilih == 9) {
             if (isEmptyFilm(L)) {
                 cout << "Belum ada film." << endl;
             } else {

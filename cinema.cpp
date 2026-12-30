@@ -1,5 +1,9 @@
 #include "cinema.h"
 
+void printDurasi(int menit) {
+    cout << menit / 60 << " jam " << menit % 60 << " menit";
+}
+
 void createListFilm(ListFilm &L) {
     L.first = NULL;
     L.last = NULL;
@@ -93,7 +97,9 @@ void printFilm(ListFilm L) {
     int no = 1;
     adrFilm p = L.first;
     while (p != NULL) {
-        cout << no << ". " << p->info.judul << " (" << p->info.durasi << " menit)" << endl;
+        cout << no << ". " << p->info.judul << " (";
+        printDurasi(p->info.durasi);
+        cout << ")" << endl;
         no++;
         p = p->next;
     }
@@ -201,7 +207,9 @@ void printAll(ListFilm L) {
     int no = 1;
     adrFilm p = L.first;
     while (p != NULL) {
-        cout << no << ". " << p->info.judul << " (" << p->info.durasi << " menit) - ";
+        cout << no << ". " << p->info.judul << " (";
+        printDurasi(p->info.durasi);
+        cout << ") - ";
         if (isEmptyBangku(p)) {
             cout << "belum ada bangku terpesan" << endl;
         } else {
@@ -264,18 +272,16 @@ void muatDataContoh(ListFilm &L) {
 void tampilMenu() {
     cout << endl;
     cout << "===== CINEMA TICKET BOOKING =====" << endl;
-    cout << "1.  Tambah film" << endl;
-    cout << "2.  Cari film" << endl;
-    cout << "3.  Tampilkan semua film dan bangku" << endl;
-    cout << "4.  Hapus film" << endl;
-    cout << "5.  Tambah bangku pada film" << endl;
-    cout << "6.  Cari bangku pada film" << endl;
-    cout << "7.  Lihat bangku suatu film (terpesan dan kosong)" << endl;
-    cout << "8.  Hapus bangku dari film" << endl;
-    cout << "9.  Ubah data film" << endl;
-    cout << "10. Ubah data bangku (pindah bangku / ganti nama)" << endl;
-    cout << "11. Urutkan film berdasarkan judul" << endl;
-    cout << "0.  Keluar" << endl;
+    cout << "1. Tambah film" << endl;
+    cout << "2. Tampilkan semua film dan kursi" << endl;
+    cout << "3. Cari film / kursi" << endl;
+    cout << "4. Ubah data film" << endl;
+    cout << "5. Hapus film" << endl;
+    cout << "6. Pesan kursi" << endl;
+    cout << "7. Ubah pesanan kursi" << endl;
+    cout << "8. Batalkan pesanan kursi" << endl;
+    cout << "9. Urutkan film berdasarkan judul" << endl;
+    cout << "0. Keluar" << endl;
     cout << "Pilih menu: ";
 }
 
