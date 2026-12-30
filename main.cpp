@@ -3,6 +3,7 @@
 int main() {
     ListFilm L;
     createListFilm(L);
+    muatDataContoh(L);
 
     int pilih;
     string judul, posisi, nama;
@@ -49,7 +50,7 @@ int main() {
                      << countBangku(p) << " bangku terpesan." << endl;
             }
         } else if (pilih == 3) {
-            printFilm(L);
+            printAll(L);
         } else if (pilih == 4) {
             if (isEmptyFilm(L)) {
                 cout << "List film kosong." << endl;
@@ -113,7 +114,11 @@ int main() {
                 cout << "Film tidak ditemukan." << endl;
             } else {
                 cout << p->info.judul << ":" << endl;
+                if (!isEmptyBangku(p)) {
+                    cout << countBangku(p) << " bangku terpesan" << endl;
+                }
                 printBangku(p);
+                printBangkuKosong(p);
             }
         } else if (pilih == 8) {
             cout << "Judul film     : ";
@@ -135,19 +140,6 @@ int main() {
                 }
             }
         } else if (pilih == 9) {
-            printAll(L);
-        } else if (pilih == 10) {
-            cout << "Judul film     : ";
-            getline(cin, judul);
-            p = searchFilm(L, judul);
-            if (p == NULL) {
-                cout << "Film tidak ditemukan." << endl;
-            } else {
-                cout << countBangku(p) << " bangku terpesan pada \"" << p->info.judul << "\"." << endl;
-            }
-        } else if (pilih == 11) {
-            muatDataContoh(L);
-        } else if (pilih == 12) {
             cout << "Judul film yang diubah: ";
             getline(cin, judul);
             p = searchFilm(L, judul);
@@ -169,7 +161,7 @@ int main() {
                     cout << "Data film berhasil diubah." << endl;
                 }
             }
-        } else if (pilih == 13) {
+        } else if (pilih == 10) {
             cout << "Judul film     : ";
             getline(cin, judul);
             p = searchFilm(L, judul);
@@ -193,19 +185,14 @@ int main() {
                     }
                 }
             }
-        } else if (pilih == 14) {
+        } else if (pilih == 11) {
             if (isEmptyFilm(L)) {
                 cout << "Belum ada film." << endl;
             } else {
                 sortFilm(L);
                 cout << "Film berhasil diurutkan berdasarkan judul:" << endl;
-                printAll(L);
+                printFilm(L);
             }
-        } else if (pilih == 15) {
-            cout << "Judul film     : ";
-            getline(cin, judul);
-            p = searchFilm(L, judul);
-            printBangkuKosong(p);
         } else if (pilih == 0) {
             cout << "Program selesai." << endl;
         } else {

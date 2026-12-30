@@ -201,9 +201,13 @@ void printAll(ListFilm L) {
     int no = 1;
     adrFilm p = L.first;
     while (p != NULL) {
-        cout << no << ". " << p->info.judul << " (" << p->info.durasi << " menit)"
-             << " - " << countBangku(p) << " bangku terpesan" << endl;
-        printBangku(p);
+        cout << no << ". " << p->info.judul << " (" << p->info.durasi << " menit) - ";
+        if (isEmptyBangku(p)) {
+            cout << "belum ada bangku terpesan" << endl;
+        } else {
+            cout << countBangku(p) << " bangku terpesan" << endl;
+            printBangku(p);
+        }
         no++;
         p = p->next;
     }
@@ -262,19 +266,15 @@ void tampilMenu() {
     cout << "===== CINEMA TICKET BOOKING =====" << endl;
     cout << "1.  Tambah film" << endl;
     cout << "2.  Cari film" << endl;
-    cout << "3.  Tampilkan semua film" << endl;
+    cout << "3.  Tampilkan semua film dan bangku" << endl;
     cout << "4.  Hapus film" << endl;
     cout << "5.  Tambah bangku pada film" << endl;
     cout << "6.  Cari bangku pada film" << endl;
-    cout << "7.  Tampilkan bangku suatu film" << endl;
+    cout << "7.  Lihat bangku suatu film (terpesan dan kosong)" << endl;
     cout << "8.  Hapus bangku dari film" << endl;
-    cout << "9.  Tampilkan seluruh data (film dan bangku)" << endl;
-    cout << "10. Hitung bangku terpesan pada film" << endl;
-    cout << "11. Muat data contoh" << endl;
-    cout << "12. Ubah data film" << endl;
-    cout << "13. Ubah data bangku (pindah bangku / ganti nama)" << endl;
-    cout << "14. Urutkan film berdasarkan judul" << endl;
-    cout << "15. Cari bangku kosong pada film" << endl;
+    cout << "9.  Ubah data film" << endl;
+    cout << "10. Ubah data bangku (pindah bangku / ganti nama)" << endl;
+    cout << "11. Urutkan film berdasarkan judul" << endl;
     cout << "0.  Keluar" << endl;
     cout << "Pilih menu: ";
 }
