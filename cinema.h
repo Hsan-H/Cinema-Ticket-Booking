@@ -51,6 +51,7 @@ bool addFilm(ListFilm &L, adrFilm p);
 void deleteFilm(ListFilm &L, adrFilm p);
 adrFilm searchFilm(ListFilm L, string judul);
 void printFilm(ListFilm L);
+void sortFilm(ListFilm &L);
 adrBangku createElemenBangku(string posisiBangku, string namaPenonton);
 bool addBangku(adrFilm p, adrBangku q);
 void deleteBangku(adrFilm p, adrBangku q);
@@ -62,6 +63,5 @@ void tambahFilmContoh(ListFilm &L, string judul, int durasi);
 void tambahBangkuContoh(ListFilm &L, string judul, string posisi, string nama);
 void muatDataContoh(ListFilm &L);
 void tampilMenu();
-
 
 #endif

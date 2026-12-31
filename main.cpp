@@ -145,6 +145,23 @@ int main(){
             }
         } else if (pilih == 11){
             muatDataContoh(L);
+        } else if (pilih == 12){
+            sortFilm(L);
+            printFilm(L);
+        } else if (pilih == 13){
+            cout << "Judul film     : ";
+            getline(cin, judul);
+            p = searchFilm(L, judul);
+            cout << "Posisi bangku  : ";
+            getline(cin, posisi);
+            q = searchBangku(p, posisi);
+            if (q == NULL){
+                cout << "Data tidak ditemukan." << endl;
+            } else {
+                cout << "Nama baru      : ";
+                getline(cin, q->info.namaPenonton);
+                cout << "Data berhasil diupdate." << endl;
+            }
         } else if (pilih == 0){
             cout << "Program selesai." << endl;
         } else {

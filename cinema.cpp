@@ -127,6 +127,23 @@ void printFilm(ListFilm L)
     }
 }
 
+// urutkan judul film A-Z, daftar bangku ikut ditukar
+void sortFilm(ListFilm &L)
+{
+    for (adrFilm a = L.first; a != NULL; a = a->next)
+    {
+        for (adrFilm b = a->next; b != NULL; b = b->next)
+        {
+            if (b->info.judul < a->info.judul)
+            {
+                swap(a->info, b->info);
+                swap(a->bangkuPertama, b->bangkuPertama);
+                swap(a->bangkuTerakhir, b->bangkuTerakhir);
+            }
+        }
+    }
+}
+
 adrBangku createElemenBangku(string posisiBangku, string namaPenonton)
 {
     adrBangku q = new elemenBangku;
@@ -328,7 +345,8 @@ void tampilMenu()
     cout << "9.  Tampilkan seluruh data (film dan bangku)" << endl;
     cout << "10. Hitung bangku terpesan pada film" << endl;
     cout << "11. Muat data contoh" << endl;
+    cout << "12. Urutkan film" << endl;
+    cout << "13. Update nama penonton" << endl;
     cout << "0.  Keluar" << endl;
     cout << "Pilih menu: ";
 }
-
